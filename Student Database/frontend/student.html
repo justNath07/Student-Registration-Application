@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Portal | Student Registration Application</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="student.css" />
+    <link rel="stylesheet" href="chatbot.css" />
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <div class="brand">
+                <div class="brand-logo" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                        <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                    </svg>
+                </div>
+                <div>
+                    <span class="brand-title">Student Portal</span>
+                    <span class="brand-subtitle">Student Registration Application</span>
+                </div>
+            </div>
+            <span class="env-badge">Demo data</span>
+        </div>
+    </header>
+    <main class="container main-wrapper">
+        <div id="global-alert" class="alert hidden" role="alert"></div>
+        <!-- PAGE 1: Verify Iqama (and OTP for existing students) -->
+        <section id="view-lookup" class="card card-narrow">
+            <div class="card-header">
+                <span class="step-pill">Step 1 of 3 • Verify Iqama</span>
+                <h1>Verify your Iqama</h1>
+                <p>Enter your 10-digit Iqama number to check your status or start a new registration.</p>
+            </div>
+            <form id="lookup-form" novalidate>
+                <div class="form-group">
+                    <div class="label-row">
+                        <label for="iqama-input">Iqama number <span class="req">*</span></label>
+                        <span id="iqama-counter" class="char-counter">0 / 10</span>
+                    </div>
+                    <input type="text" id="iqama-input" inputmode="numeric" maxlength="10" placeholder="e.g. 2000000000"
+                        autocomplete="off" />
+                    <div id="iqama-error" class="field-error"></div>
+                    <ul class="validation-checklist">
+                        <li id="rule-digits" class="rule-item"><span class="rule-dot"></span> Digits only (0–9)</li>
+                        <li id="rule-length" class="rule-item"><span class="rule-dot"></span> Exactly 10 digits</li>
+                    </ul>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Check registration</button>
+            </form>
+            <form id="verify-form" class="hidden" novalidate>
+                <div class="info-callout">
+                    Registration found for Iqama <strong id="masked-iqama" class="mono"></strong>.
+                    Enter the demo code <code>123456</code> to continue.
+                </div>
+                <div class="form-group">
+                    <label for="otp-input">6-digit verification code <span class="req">*</span></label>
+                    <input type="text" id="otp-input" inputmode="numeric" maxlength="6" class="otp-field mono" />
+                    <div id="otp-error" class="field-error"></div>
+                </div>
+                <div class="button-stack">
+                    <button type="submit" class="btn btn-primary btn-full">Verify and continue</button>
+                    <button type="button" id="btn-verify-cancel" class="btn btn-secondary btn-full">Cancel</button>
+                </div>
+            </form>
+            <div class="demo-hint-box">
+                Existing: <code>2000000000</code> (Ahmed).
+                New: any other 10-digit number.
+            </div>
+        </section>
+        <!-- PAGE 2: All details in one form (new registration or update) -->
+        <section id="view-form" class="card card-wide hidden">
+            <div class="card-header">
+                <span class="step-pill">Step 2 of 3 • Your details</span>
+                <h1 id="form-title">Your details</h1>
+                <p>Fill in every field marked *. Your Iqama number cannot be changed.</p>
+            </div>
+            <form id="details-form" novalidate>
+                <div class="form-section">
+                    <h3>Personal info</h3>
+                    <div class="form-grid">
+                        <label>Iqama number<input type="text" name="iqamaNumber" class="readonly-input"
+                                readonly /></label>
+                        <label>First name <span class="req">*</span><input type="text" name="firstName" /></label>
+                        <label>Last name <span class="req">*</span><input type="text" name="lastName" /></label>
+                        <label>Date of birth <span class="req">*</span><input type="date" name="dob" /></label>
+                        <label>Gender <span class="req">*</span>
+                            <select name="gender">
+                                <option value="">Select gender</option>
+                                <option>Male</option>
+                                <option>Female</option>
+                            </select>
+                        </label>
+                        <label>Nationality <span class="req">*</span><input type="text" name="nationality" /></label>
+                    </div>
+                </div>
+                <div class="form-section">
+                    <h3>Contact details</h3>
+                    <div class="form-grid">
+                        <label>Email <span class="req">*</span><input type="email" name="email" /></label>
+                        <label>Mobile <span class="req">*</span><input type="tel" name="mobile"
+                                placeholder="05XXXXXXXX" /></label>
+                        <label>City <span class="req">*</span><input type="text" name="city" /></label>
+                        <label>Address <span class="opt">(optional)</span><input type="text" name="address" /></label>
+                    </div>
+                </div>
+                <div class="form-section">
+                    <h3>Academic info</h3>
+                    <div class="form-grid">
+                        <label>University / college <span class="req">*</span><input type="text"
+                                name="university" /></label>
+                        <label>Specialization <span class="req">*</span><input type="text"
+                                name="specialization" /></label>
+                        <label>Education level <span class="req">*</span>
+                            <select name="educationLevel">
+                                <option value="">Select level</option>
+                                <option>Diploma</option>
+                                <option>Bachelor</option>
+                                <option>Master</option>
+                                <option>PhD</option>
+                            </select>
+                        </label>
+                    </div>
+                </div>
+                <div class="form-footer-actions">
+                    <button type="button" id="btn-form-cancel" class="btn btn-secondary">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Review details</button>
+                </div>
+            </form>
+        </section>
+        <!-- PAGE 3: Review and submit -->
+        <section id="view-review" class="card card-wide hidden">
+            <div class="card-header">
+                <span class="step-pill">Step 3 of 3 • Review and submit</span>
+                <h1>Review your details</h1>
+                <p>Check everything below. Go back to make changes, or submit to save.</p>
+            </div>
+            <div id="review-grid" class="review-grid"></div>
+            <div class="form-footer-actions">
+                <button type="button" id="btn-back" class="btn btn-secondary">Back to edit</button>
+                <button type="button" id="btn-submit" class="btn btn-primary">Submit</button>
+            </div>
+        </section>
+    </main>
+    <script src="student.js"></script>
+    <script src="chatbot.js"></script>
+</body>
+
+</html>
